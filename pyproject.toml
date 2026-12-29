@@ -3,7 +3,6 @@ name = "jahad"
 version = "1.0.0"
 description = "Order management app built with FastAPI"
 requires-python = ">=3.12"
-authors = [{ name = "Hadise Shad", email = "hadisehshad14@gmail.com" }]
 dependencies = [
   "alembic>=1.13,<2",
   "fastapi>=0.115,<1",

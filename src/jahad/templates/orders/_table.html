@@ -1,23 +1,23 @@
 {% if orders %}
 <div class="scroll">
 <table>
-  <thead><tr><th>ID</th><th>Customer</th><th>Product</th><th class="num">Quantity</th><th class="num">Unit price</th><th class="num">Total</th><th>Status</th><th></th></tr></thead>
+  <thead><tr><th>شناسه</th><th>کاربر</th><th>کتاب</th><th class="num">تعداد</th><th class="num">قیمت واحد</th><th class="num">جمع</th><th>وضعیت</th><th></th></tr></thead>
   <tbody>
   {% for order in orders %}
     <tr>
       <td>{{ order.id }}</td>
-      <td dir="auto">{{ order.customer_name }}</td>
-      <td dir="auto">{{ order.product_name }}</td>
+      <td dir="auto">{{ order.user.full_name }}</td>
+      <td dir="auto">{{ order.book.title }}</td>
       <td class="num">{{ order.quantity }}</td>
       <td class="num">{{ "{:,.2f}".format(order.unit_price) }}</td>
       <td class="num">{{ "{:,.2f}".format(order.total_price) }}</td>
-      <td><span class="badge {{ order.status.value }}">{{ order.status.value|title }}</span></td>
-      <td><a href="/web/orders/{{ order.id }}">View</a></td>
+      <td><span class="badge {{ order.status.value }}">{{ status_labels[order.status.value] }}</span></td>
+      <td><a href="/web/orders/{{ order.id }}">مشاهده</a></td>
     </tr>
   {% endfor %}
   </tbody>
 </table>
 </div>
 {% else %}
-<p class="empty">No orders yet. <a href="/web/orders/new">Create the first order</a>.</p>
+<p class="empty">هنوز سفارشی ثبت نشده است. <a href="/web/orders/new">اولین سفارش را بسازید</a>.</p>
 {% endif %}

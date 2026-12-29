@@ -1,6 +1,6 @@
 :root { --ink: #16263d; --paper: #eef1f4; --sheet: #fff; --line: #cbd3dd; --accent: #1f5fbf; --danger: #b3261e; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 "Segoe UI", Vazirmatn, system-ui, sans-serif; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 Vazirmatn, Tahoma, "Segoe UI", system-ui, sans-serif; }
 header { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; padding: .9rem max(1rem, calc((100% - 68rem) / 2)); background: var(--ink); }
 header a { color: #fff; text-decoration: none; }
 .brand { font-size: 1.4rem; font-weight: 800; }
@@ -16,8 +16,8 @@ a { color: var(--accent); }
 .stats dd { margin: 0; font-size: 2.25rem; font-weight: 700; }
 .scroll { overflow-x: auto; background: var(--sheet); border: 1px solid var(--line); }
 table { width: 100%; border-collapse: collapse; }
-th, td { padding: .7rem .9rem; text-align: left; border-bottom: 1px solid var(--line); }
-.num { text-align: right; font-variant-numeric: tabular-nums; }
+th, td { padding: .7rem .9rem; text-align: start; border-bottom: 1px solid var(--line); }
+.num { text-align: end; font-variant-numeric: tabular-nums; }
 .badge { display: inline-block; padding: .1rem .55rem; border: 2px solid currentColor; border-radius: 3px; font-size: .85rem; font-weight: 700; vertical-align: middle; }
 .badge.pending { color: #8a5d00; } .badge.paid { color: #1f7a4d; } .badge.shipped { color: var(--accent); } .badge.cancelled { color: var(--danger); }
 .card { max-width: 36rem; background: var(--sheet); border: 1px solid var(--line); padding: 1.5rem; }

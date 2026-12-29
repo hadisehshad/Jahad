@@ -3,13 +3,15 @@ from typing import Annotated
 from fastapi import APIRouter, Path, Query, status
 
 from jahad.schemas.order import OrderCreate, OrderRead, OrderReplace, OrderUpdate
+from jahad.services.idempotency import IdempotencyDep
 from jahad.services.order import ServiceDep
 
 router = APIRouter(prefix="/api/orders", tags=["orders"])
 
 MAX_ID = 2_147_483_647
 OrderId = Annotated[int, Path(ge=1, le=MAX_ID)]
-NOT_FOUND = {404: {"description": "Order not found"}}
+NOT_FOUND = {404: {"description": "Order not found"}, 409: {"description": "Duplicate or in use"}}
+CONFLICT = {409: {"description": "Duplicate or in use"}}
 
 
 @router.get("", response_model=list[OrderRead], summary="List orders, newest first")
@@ -26,9 +28,10 @@ def get_order(order_id: OrderId, service: ServiceDep):
     return service.get(order_id)
 
 
-@router.post("", response_model=OrderRead, status_code=status.HTTP_201_CREATED, summary="Create an order")
-def create_order(data: OrderCreate, service: ServiceDep):
-    return service.create(data)
+@router.post("", response_model=OrderRead, status_code=status.HTTP_201_CREATED, summary="Create an order",
+             responses=CONFLICT)
+def create_order(data: OrderCreate, service: ServiceDep, idempotency: IdempotencyDep):
+    return idempotency.create(service, data, OrderRead)
 
 
 @router.put("/{order_id}", response_model=OrderRead, responses=NOT_FOUND, summary="Replace an order")

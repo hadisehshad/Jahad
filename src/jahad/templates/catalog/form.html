@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ "ویرایش" if item_id else "افزودن" }} {{ title }}{% endblock %}
+{% block content %}
+<h1>{{ "ویرایش" if item_id else "افزودن" }} {{ title }}</h1>
+<form class="card" method="post">
+  <input type="hidden" name="csrf_token" value="{{ request.state.csrf_token }}">
+  {% for name, label in fields.items() %}
+  <label>{{ label }}
+    <input name="{{ name }}" value="{{ values[name] }}" required dir="auto">
+    {% if errors[name] %}<span class="error">{{ errors[name] }}</span>{% endif %}
+  </label>
+  {% endfor %}
+  <div class="actions"><button class="button">ذخیره</button><a href="{{ base }}">انصراف</a></div>
+</form>
+{% endblock %}

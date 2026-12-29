@@ -1,29 +1,37 @@
 {% extends "base.html" %}
-{% set heading = "Edit order #%d"|format(order_id) if order_id else "New order" %}
+{% set heading = "ویرایش سفارش #%d"|format(order_id) if order_id else "سفارش جدید" %}
 {% block title %}{{ heading }}{% endblock %}
 {% block content %}
 <h1>{{ heading }}</h1>
-{% if errors %}<p class="error" role="alert">Fix the highlighted fields and save again.</p>{% endif %}
+{% if errors %}<p class="error" role="alert">فیلدهای مشخص‌شده را اصلاح کنید و دوباره ذخیره کنید.</p>{% endif %}
 <form class="card" method="post">
+  <input type="hidden" name="csrf_token" value="{{ request.state.csrf_token }}">
+  {% for name, label, options in [("user_id", "کاربر", users), ("book_id", "کتاب", books)] %}
+  <label>{{ label }}
+    <select name="{{ name }}" required>
+      <option value="">انتخاب کنید…</option>
+      {% for o in options %}<option value="{{ o.id }}" {% if values[name]|string == o.id|string %}selected{% endif %}>{{ o.full_name if name == "user_id" else o.title ~ " - " ~ o.author }}</option>{% endfor %}
+    </select>
+    {% if errors[name] %}<span class="error">{{ errors[name] }}</span>{% endif %}
+  </label>
+  {% endfor %}
   {% for name, label, attrs in [
-    ("customer_name", "Customer name", 'type="text" minlength="2" maxlength="120" dir="auto"'),
-    ("product_name", "Product name", 'type="text" minlength="2" maxlength="120" dir="auto"'),
-    ("quantity", "Quantity", 'type="number" min="1" max="100000" step="1"'),
-    ("unit_price", "Unit price", 'type="number" min="0.01" max="9999999999.99" step="0.01"')] %}
+    ("quantity", "تعداد", 'type="number" min="1" max="100000" step="1"'),
+    ("unit_price", "قیمت واحد", 'type="number" min="0.01" max="9999999999.99" step="0.01"')] %}
   <label>{{ label }}
     <input name="{{ name }}" value="{{ values[name] }}" required {{ attrs|safe }}>
     {% if errors[name] %}<span class="error">{{ errors[name] }}</span>{% endif %}
   </label>
   {% endfor %}
-  <label>Status
+  <label>وضعیت
     <select name="status">
-      {% for s in statuses %}<option value="{{ s.value }}" {% if values["status"] == s.value %}selected{% endif %}>{{ s.value|title }}</option>{% endfor %}
+      {% for s in statuses %}<option value="{{ s.value }}" {% if values["status"] == s.value %}selected{% endif %}>{{ status_labels[s.value] }}</option>{% endfor %}
     </select>
     {% if errors.status %}<span class="error">{{ errors.status }}</span>{% endif %}
   </label>
   <div class="actions">
-    <button class="button">{{ "Save changes" if order_id else "Create order" }}</button>
-    <a href="{{ '/web/orders/%d'|format(order_id) if order_id else '/web/orders' }}">Cancel</a>
+    <button class="button">{{ "ذخیره‌ی تغییرات" if order_id else "ثبت سفارش" }}</button>
+    <a href="{{ '/web/orders/%d'|format(order_id) if order_id else '/web/orders' }}">انصراف</a>
   </div>
 </form>
 {% endblock %}

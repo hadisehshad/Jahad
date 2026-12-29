@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% block title %}Dashboard{% endblock %}
+{% block title %}داشبورد{% endblock %}
 {% block content %}
-<h1>Dashboard</h1>
+<h1>داشبورد</h1>
 <dl class="stats">
-  {% for key, label in [("total", "All orders"), ("pending", "Pending"), ("paid", "Paid"), ("shipped", "Shipped")] %}
+  {% for key, label in [("total", "همه‌ی سفارش‌ها"), ("pending", "در انتظار"), ("paid", "پرداخت‌شده"), ("shipped", "ارسال‌شده")] %}
   <div class="{{ key }}"><dt>{{ label }}</dt><dd>{{ stats[key] }}</dd></div>
   {% endfor %}
 </dl>
-<h2>Recent orders</h2>
+<h2>سفارش‌های اخیر</h2>
 {% include "orders/_table.html" %}
 {% endblock %}

@@ -2,10 +2,12 @@ from datetime import datetime
 from decimal import Decimal
 from enum import StrEnum
 
-from sqlalchemy import CheckConstraint, DateTime, Enum, Numeric, String, func
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy import CheckConstraint, DateTime, Enum, ForeignKey, Index, Numeric, func, text
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from jahad.core.database import Base
+from jahad.models.book import Book
+from jahad.models.user import User
 
 
 class OrderStatus(StrEnum):
@@ -20,11 +22,18 @@ class Order(Base):
     __table_args__ = (
         CheckConstraint("quantity > 0 AND quantity <= 100000", name="ck_orders_quantity"),
         CheckConstraint("unit_price > 0", name="ck_orders_unit_price"),
+        Index(
+            "uq_orders_pending", "user_id", "book_id", unique=True,
+            postgresql_where=text("status = 'pending'"),
+            sqlite_where=text("status = 'pending'"),
+        ),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    customer_name: Mapped[str] = mapped_column(String(120))
-    product_name: Mapped[str] = mapped_column(String(120))
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    book_id: Mapped[int] = mapped_column(ForeignKey("books.id"))
+    user: Mapped[User] = relationship(lazy="joined")
+    book: Mapped[Book] = relationship(lazy="joined")
     quantity: Mapped[int]
     unit_price: Mapped[Decimal] = mapped_column(Numeric(12, 2))
     status: Mapped[OrderStatus] = mapped_column(

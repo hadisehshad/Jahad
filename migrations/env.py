@@ -5,7 +5,7 @@ from sqlalchemy import create_engine
 
 from jahad.core.config import get_settings
 from jahad.core.database import Base
-from jahad.models import order  # noqa: F401
+from jahad.models import book, idempotency, order, user  # noqa: F401
 
 fileConfig(context.config.config_file_name)
 

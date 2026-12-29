@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ plural }}{% endblock %}
+{% block content %}
+<h1>{{ plural }}</h1>
+<p><a class="button" href="{{ base }}/new">{{ title }} جدید</a></p>
+{% if items %}
+<div class="scroll"><table>
+  <tr><th>شناسه</th>{% for label in fields.values() %}<th>{{ label }}</th>{% endfor %}<th></th></tr>
+  {% for item in items %}
+  <tr>
+    <td>{{ item.id }}</td>
+    {% for name in fields %}<td><bdi>{{ item[name] }}</bdi></td>{% endfor %}
+    <td class="actions">
+      <a href="{{ base }}/{{ item.id }}/edit">ویرایش</a>
+      <form method="post" action="{{ base }}/{{ item.id }}/delete" onsubmit="return confirm('{{ title }} {{ item.id }} حذف شود؟')">
+        <input type="hidden" name="csrf_token" value="{{ request.state.csrf_token }}">
+        <button class="button danger">حذف</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table></div>
+{% else %}<p class="empty">هنوز موردی ثبت نشده است.</p>{% endif %}
+{% endblock %}
