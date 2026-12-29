@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+<dl class="stats">
+  {% for key, label in [("total", "All orders"), ("pending", "Pending"), ("paid", "Paid"), ("shipped", "Shipped")] %}
+  <div class="{{ key }}"><dt>{{ label }}</dt><dd>{{ stats[key] }}</dd></div>
+  {% endfor %}
+</dl>
+<h2>Recent orders</h2>
+{% include "orders/_table.html" %}
+{% endblock %}

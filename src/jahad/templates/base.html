@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Jahad{% endblock %} · Jahad</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Jahad</a>
+    <nav>
+      <a href="/">Dashboard</a>
+      <a href="/web/orders">Orders</a>
+      <a href="/docs">API docs</a>
+      <a class="button" href="/web/orders/new">New order</a>
+    </nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

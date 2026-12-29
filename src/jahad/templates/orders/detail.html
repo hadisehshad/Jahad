@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order.id }}{% endblock %}
+{% block content %}
+<h1>Order #{{ order.id }} <span class="badge {{ order.status.value }}">{{ order.status.value|title }}</span></h1>
+<dl class="card details">
+  <dt>Customer</dt><dd dir="auto">{{ order.customer_name }}</dd>
+  <dt>Product</dt><dd dir="auto">{{ order.product_name }}</dd>
+  <dt>Quantity</dt><dd>{{ order.quantity }}</dd>
+  <dt>Unit price</dt><dd>{{ "{:,.2f}".format(order.unit_price) }}</dd>
+  <dt>Total price</dt><dd><strong>{{ "{:,.2f}".format(order.total_price) }}</strong></dd>
+  <dt>Status</dt><dd>{{ order.status.value|title }}</dd>
+  <dt>Created</dt><dd>{{ order.created_at.strftime("%Y-%m-%d %H:%M %Z") }}</dd>
+  <dt>Updated</dt><dd>{{ order.updated_at.strftime("%Y-%m-%d %H:%M %Z") }}</dd>
+</dl>
+<div class="actions">
+  <a class="button" href="/web/orders/{{ order.id }}/edit">Edit order</a>
+  <form method="post" action="/web/orders/{{ order.id }}/delete" onsubmit="return confirm('Delete order #{{ order.id }}?')">
+    <button class="button danger">Delete order</button>
+  </form>
+</div>
+{% endblock %}

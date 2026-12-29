@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% set heading = "Edit order #%d"|format(order_id) if order_id else "New order" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<h1>{{ heading }}</h1>
+{% if errors %}<p class="error" role="alert">Fix the highlighted fields and save again.</p>{% endif %}
+<form class="card" method="post">
+  {% for name, label, attrs in [
+    ("customer_name", "Customer name", 'type="text" minlength="2" maxlength="120" dir="auto"'),
+    ("product_name", "Product name", 'type="text" minlength="2" maxlength="120" dir="auto"'),
+    ("quantity", "Quantity", 'type="number" min="1" max="100000" step="1"'),
+    ("unit_price", "Unit price", 'type="number" min="0.01" max="9999999999.99" step="0.01"')] %}
+  <label>{{ label }}
+    <input name="{{ name }}" value="{{ values[name] }}" required {{ attrs|safe }}>
+    {% if errors[name] %}<span class="error">{{ errors[name] }}</span>{% endif %}
+  </label>
+  {% endfor %}
+  <label>Status
+    <select name="status">
+      {% for s in statuses %}<option value="{{ s.value }}" {% if values["status"] == s.value %}selected{% endif %}>{{ s.value|title }}</option>{% endfor %}
+    </select>
+    {% if errors.status %}<span class="error">{{ errors.status }}</span>{% endif %}
+  </label>
+  <div class="actions">
+    <button class="button">{{ "Save changes" if order_id else "Create order" }}</button>
+    <a href="{{ '/web/orders/%d'|format(order_id) if order_id else '/web/orders' }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

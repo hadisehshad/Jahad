@@ -1,0 +1,30 @@
+:root { --ink: #16263d; --paper: #eef1f4; --sheet: #fff; --line: #cbd3dd; --accent: #1f5fbf; --danger: #b3261e; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 "Segoe UI", Vazirmatn, system-ui, sans-serif; }
+header { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; padding: .9rem max(1rem, calc((100% - 68rem) / 2)); background: var(--ink); }
+header a { color: #fff; text-decoration: none; }
+.brand { font-size: 1.4rem; font-weight: 800; }
+nav { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
+main { max-width: 70rem; margin: 0 auto; padding: 1.5rem 1rem; }
+a { color: var(--accent); }
+.button { display: inline-block; border: 0; border-radius: 4px; padding: .55rem 1rem; background: var(--accent); color: #fff; font: inherit; text-decoration: none; cursor: pointer; }
+.danger { background: var(--danger); }
+:focus-visible { outline: 3px solid #f2a900; outline-offset: 2px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); background: var(--sheet); border: 1px solid var(--line); margin: 0 0 2rem; }
+.stats div { padding: 1rem 1.25rem; border-top: 5px solid var(--ink); }
+.stats .pending { border-color: #c98a00; } .stats .paid { border-color: #1f7a4d; } .stats .shipped { border-color: var(--accent); }
+.stats dd { margin: 0; font-size: 2.25rem; font-weight: 700; }
+.scroll { overflow-x: auto; background: var(--sheet); border: 1px solid var(--line); }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .7rem .9rem; text-align: left; border-bottom: 1px solid var(--line); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; padding: .1rem .55rem; border: 2px solid currentColor; border-radius: 3px; font-size: .85rem; font-weight: 700; vertical-align: middle; }
+.badge.pending { color: #8a5d00; } .badge.paid { color: #1f7a4d; } .badge.shipped { color: var(--accent); } .badge.cancelled { color: var(--danger); }
+.card { max-width: 36rem; background: var(--sheet); border: 1px solid var(--line); padding: 1.5rem; }
+label { display: block; margin-bottom: 1rem; font-weight: 600; }
+input, select { display: block; width: 100%; margin-top: .25rem; padding: .55rem; border: 1px solid var(--line); border-radius: 4px; font: inherit; }
+.error { display: block; color: var(--danger); }
+.details { display: grid; grid-template-columns: 9rem 1fr; gap: .6rem; }
+.details dd { margin: 0; overflow-wrap: anywhere; }
+.actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.empty { background: var(--sheet); border: 1px dashed var(--line); padding: 2rem; text-align: center; }
