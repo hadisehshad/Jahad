@@ -7,7 +7,7 @@
 **سازنده:** حدیثه شاد
 **استاد:** اکبر عطایی‌فرد
 
-[![دموی پروژه](docs/demo.gif)](docs/demo.mp4)
+[![دموی پروژه](docs/demo.gif)](https://github.com/hadisehshad/Jahad/raw/refs/heads/main/docs/demo.mp4)
 
 ## امکانات
 
