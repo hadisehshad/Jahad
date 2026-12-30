@@ -51,7 +51,7 @@ Docker به همراه Docker Compose، یا Python 3.12+ و PostgreSQL 17.
 <div dir="ltr">
 
 ```bash
-git clone <your-repository-url> Jahad
+git clone https://github.com/hadisehshad/Jahad.git
 cd Jahad
 ```
 
@@ -75,18 +75,6 @@ cp .env.example .env
 
 رمز نمونه فقط برای توسعه‌ی محلی است. پیش از استقرار آن را تغییر دهید.
 
-## اجرا با Docker Compose
-
-<div dir="ltr">
-
-```bash
-docker compose up --build
-```
-
-</div>
-
-آدرس http://localhost:8000 را باز کنید. مهاجرت‌ها خودکار اجرا می‌شوند.
-
 ## اجرا بدون Docker
 
 پایگاه داده را بسازید، سپس میزبان را در `DATABASE_URL` از `db` به `localhost` تغییر دهید.
@@ -102,6 +90,18 @@ uvicorn jahad.main:app --reload
 ```
 
 </div>
+
+## اجرا با Docker Compose
+
+<div dir="ltr">
+
+```bash
+docker compose up --build
+```
+
+</div>
+
+آدرس http://localhost:8000 را باز کنید. مهاجرت‌ها خودکار اجرا می‌شوند.
 
 ## مهاجرت پایگاه داده
 
