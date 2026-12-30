@@ -1,17 +1,27 @@
+<div dir="rtl">
+
 # Jahad
 
-## Description
-An order management application built with FastAPI, with a REST API and a server-rendered web interface. It is meant for learning: requests flow from router to service to repository to model.
+> این پروژه به‌عنوان پروژه‌ی پایانی جهاد دانشگاهی شریف ساخته شده است.
 
-## Features
-- Create, read, replace, update and delete orders
-- Dashboard, order pages and forms (Jinja2, responsive)
-- Validation with Pydantic v2, migrations with Alembic, tests with Pytest
+## توضیحات
 
-## Technology stack
-Python 3.12+, FastAPI, Pydantic v2 and Pydantic Settings, SQLAlchemy 2, PostgreSQL 17, Psycopg 3, Alembic, Jinja2, Uvicorn, Pytest, HTTPX, Docker Compose.
+برنامه‌ی مدیریت سفارش که با FastAPI ساخته شده و یک REST API و یک رابط وب رندرشده در سمت سرور دارد. هدف آن آموزش است: هر درخواست از router به service، سپس به repository و در نهایت به model می‌رسد.
 
-## Project structure
+## امکانات
+
+- ایجاد، مشاهده، جایگزینی، به‌روزرسانی و حذف سفارش‌ها
+- داشبورد، صفحه‌ها و فرم‌های سفارش (Jinja2 و واکنش‌گرا)
+- اعتبارسنجی با Pydantic v2، مهاجرت پایگاه داده با Alembic و تست با Pytest
+
+## فناوری‌ها
+
+Python 3.12+، FastAPI، Pydantic v2 و Pydantic Settings، SQLAlchemy 2، PostgreSQL 17، Psycopg 3، Alembic، Jinja2، Uvicorn، Pytest، HTTPX و Docker Compose.
+
+## ساختار پروژه
+
+<div dir="ltr">
+
 ```text
 src/jahad/
   core/          settings and database sessions
@@ -25,35 +35,59 @@ migrations/      Alembic revisions
 tests/
 ```
 
-## Prerequisites
-Docker with Docker Compose, or Python 3.12+ and PostgreSQL 17.
+</div>
 
-## Installation
+## پیش‌نیازها
+
+Docker به همراه Docker Compose، یا Python 3.12+ و PostgreSQL 17.
+
+## نصب
+
+<div dir="ltr">
+
 ```bash
 git clone <your-repository-url> Jahad
 cd Jahad
 ```
 
-## Environment configuration
+</div>
+
+## تنظیمات محیط
+
+<div dir="ltr">
+
 ```bash
 cp .env.example .env
 ```
-| Variable | Meaning |
+
+</div>
+
+| متغیر | کاربرد |
 |---|---|
-| `APP_NAME` | Title shown in the API docs |
-| `DATABASE_URL` | SQLAlchemy database URL |
-| `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | Used by the database container |
+| `APP_NAME` | عنوانی که در مستندات API نمایش داده می‌شود |
+| `DATABASE_URL` | آدرس پایگاه داده برای SQLAlchemy |
+| `POSTGRES_DB`، `POSTGRES_USER`، `POSTGRES_PASSWORD` | مورد استفاده‌ی کانتینر پایگاه داده |
 
-The example password is for local development only. Change it before deploying.
+رمز نمونه فقط برای توسعه‌ی محلی است. پیش از استقرار آن را تغییر دهید.
 
-## Running with Docker Compose
+## اجرا با Docker Compose
+
+<div dir="ltr">
+
 ```bash
 docker compose up --build
 ```
-Open http://localhost:8000. Migrations run automatically.
 
-## Running without Docker
-Create the database, then change the host in `DATABASE_URL` from `db` to `localhost`.
+</div>
+
+آدرس http://localhost:8000 را باز کنید. مهاجرت‌ها خودکار اجرا می‌شوند.
+
+## اجرا بدون Docker
+
+پایگاه داده را بسازید، سپس میزبان را در `DATABASE_URL` از `db` به `localhost` تغییر دهید.
+
+<div dir="ltr">
+
 ```bash
 python -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
@@ -62,53 +96,79 @@ alembic upgrade head
 uvicorn jahad.main:app --reload
 ```
 
-## Database migrations
+</div>
+
+## مهاجرت پایگاه داده
+
+<div dir="ltr">
+
 ```bash
 alembic upgrade head
 alembic downgrade -1
 alembic revision --autogenerate -m "describe the change"
 ```
-A single initial migration that creates all tables is included.
 
-## Users and books
-`users` and `books` have the same endpoints as orders, under `/api/users` and `/api/books`, with pages at `/web/users` and `/web/books`.
-An order references `user_id` and `book_id`; a book references `created_by` (a user).
+</div>
+
+یک مهاجرت اولیه که همه‌ی جدول‌ها را می‌سازد در پروژه قرار دارد.
+
+## کاربران و کتاب‌ها
+
+مسیرهای `/api/users` و `/api/books` همان عملیات سفارش‌ها را دارند و صفحه‌هایشان `/web/users` و `/web/books` است. هر سفارش به `user_id` و `book_id` و هر کتاب به `created_by` (یک کاربر) وصل است.
 
 ## Idempotency
-`POST` on `/api/users`, `/api/books` and `/api/orders` accepts an optional `Idempotency-Key` header. Repeating a successful request with the same key and body returns the first response without creating another record. The same key with a different body returns 422. Keys do not expire.
 
-## Status codes
-| Status | When |
+درخواست `POST` به `/api/users`، `/api/books` و `/api/orders` هدر اختیاری `Idempotency-Key` را می‌پذیرد. تکرار یک درخواست موفق با همان کلید و همان داده، پاسخ اول را برمی‌گرداند و رکورد جدیدی نمی‌سازد. همان کلید با داده‌ی متفاوت خطای 422 می‌دهد. کلیدها منقضی نمی‌شوند.
+
+## کدهای وضعیت
+
+| کد | زمان بازگشت |
 |---|---|
-| 200 / 201 / 204 | Fetched or updated / created / deleted |
-| 404 | Record not found |
-| 409 | Duplicate email, book or pending order, or deleting a record in use |
-| 422 | Invalid input, or a referenced ID that does not exist |
+| 200 / 201 / 204 | دریافت یا به‌روزرسانی / ایجاد / حذف موفق |
+| 404 | رکورد پیدا نشد |
+| 409 | ایمیل، کتاب یا سفارش `pending` تکراری، یا حذف رکوردِ در حال استفاده |
+| 422 | ورودی نامعتبر، یا شناسه‌ای که وجود ندارد |
 
-## API endpoints
-| Method | Path | Result |
+## مسیرهای API
+
+| متد | مسیر | نتیجه |
 |---|---|---|
-| GET | `/api/orders?skip=0&limit=50` | List orders (limit 1-100) |
-| GET | `/api/orders/{order_id}` | One order, or 404 |
-| POST | `/api/orders` | 201 with the new order |
-| PUT | `/api/orders/{order_id}` | Replace all fields |
-| PATCH | `/api/orders/{order_id}` | Change the fields sent |
-| DELETE | `/api/orders/{order_id}` | 204, or 404 |
+| GET | `/api/orders?skip=0&limit=50` | فهرست سفارش‌ها (limit از ۱ تا ۱۰۰) |
+| GET | `/api/orders/{order_id}` | یک سفارش، یا خطای 404 |
+| POST | `/api/orders` | کد 201 به همراه سفارش جدید |
+| PUT | `/api/orders/{order_id}` | جایگزینی همه‌ی فیلدها |
+| PATCH | `/api/orders/{order_id}` | تغییر فیلدهای ارسال‌شده |
+| DELETE | `/api/orders/{order_id}` | کد 204، یا خطای 404 |
 | GET | `/health` | `{"status": "ok"}` |
 
-Docs: `/docs`, `/redoc`, `/openapi.json`.
+مستندات: `/docs`، `/redoc` و `/openapi.json`.
 
-## Web pages
-`/`, `/web/orders`, `/web/orders/new`, `/web/orders/{order_id}`, `/web/orders/{order_id}/edit`
+## صفحه‌های وب
 
-## Running tests
+- `/`
+- `/web/orders`
+- `/web/orders/new`
+- `/web/orders/{order_id}`
+- `/web/orders/{order_id}/edit`
+
+## اجرای تست‌ها
+
+<div dir="ltr">
+
 ```bash
 pytest
 ```
-Tests use in-memory SQLite and need no database server.
 
-## Example requests
-Create a user and a book first.
+</div>
+
+تست‌ها از SQLite درون‌حافظه‌ای استفاده می‌کنند و به سرور پایگاه داده نیاز ندارند.
+
+## نمونه‌ی درخواست‌ها
+
+ابتدا یک کاربر و یک کتاب بسازید.
+
+<div dir="ltr">
+
 ```bash
 curl -X POST http://localhost:8000/api/orders -H "Content-Type: application/json" \
   -d '{"user_id":1,"book_id":1,"quantity":2,"unit_price":"19.99"}'
@@ -116,8 +176,14 @@ curl -X PATCH http://localhost:8000/api/orders/1 -H "Content-Type: application/j
 curl -X DELETE http://localhost:8000/api/orders/1
 ```
 
-## Security note
-Web forms are protected with a CSRF token. There is no authentication, so add it before exposing the app to the internet. The web interface is in Persian (right-to-left).
+</div>
 
-## License
-MIT. Add a `LICENSE` file with your name before publishing.
+## نکته‌ی امنیتی
+
+فرم‌های وب با CSRF Token محافظت می‌شوند. برنامه احراز هویت ندارد؛ پیش از قرار دادن آن روی اینترنت آن را اضافه کنید. رابط وب فارسی و راست‌چین است.
+
+## مجوز
+
+MIT. پیش از انتشار، یک فایل `LICENSE` با نام خودتان اضافه کنید.
+
+</div>
