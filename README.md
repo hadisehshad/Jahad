@@ -88,9 +88,9 @@ uvicorn jahad.main:app --reload
 docker compose up --build
 ```
 
-آدرس http://localhost:8000 را باز کنید.
-**نام کاربری ادمین:** admin@jahad.ir
-**پسورد ادمین:** 12345678
+کار تمام است، آدرس http://localhost:8000 را باز کنید.  
+**نام کاربری ادمین:** admin@jahad.ir  
+**پسورد ادمین:** 12345678  
 
 ## مهاجرت پایگاه داده
 
