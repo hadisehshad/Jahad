@@ -145,3 +145,9 @@ def test_price_comes_from_book(client, order, payload):
 def test_reject_invalid_publication_year(client, payload, year):
     url = f"/api/books/{payload['book_id']}"
     assert client.patch(url, json={"publication_year": year}).status_code == 422
+
+
+def test_book_form_lists_users(client, payload):
+    page = client.get("/web/books/1/edit").text
+    assert '<select name="created_by"' in page
+    assert "Sara Ahmadi" in page

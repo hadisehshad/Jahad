@@ -20,11 +20,11 @@ def catalog_router(kind: str, service_dep: Any, create: type[BaseModel],
     router = APIRouter(prefix=base, include_in_schema=False, default_response_class=HTMLResponse,
                        dependencies=[Depends(verify_csrf)])
 
-    def form_page(request: Request, values: Any, item_id: int | None = None,
+    def form_page(request: Request, users: Any, values: Any, item_id: int | None = None,
                   error: ValidationError | None = None):
         errors = field_errors(error)
         return render(request, "catalog/form.html", 422 if error else 200, kind=kind, base=base,
-                      fields=fields, title=title, values=values, item_id=item_id, errors=errors)
+                      fields=fields, title=title, values=values, users=users.list(), item_id=item_id, errors=errors)
 
     @router.get("")
     def list_page(request: Request, service: service_dep):
@@ -32,34 +32,35 @@ def catalog_router(kind: str, service_dep: Any, create: type[BaseModel],
                       fields=fields, title=title, plural=plural, items=service.list())
 
     @router.get("/new")
-    def new_page(request: Request):
-        return form_page(request, {})
+    def new_page(request: Request, users: UserServiceDep):
+        return form_page(request, users, {})
 
     @router.get("/{item_id}/edit")
-    def edit_page(request: Request, item_id: OrderId, service: service_dep):
-        return form_page(request, service.get(item_id), item_id)
+    def edit_page(request: Request, item_id: OrderId, service: service_dep, users: UserServiceDep):
+        return form_page(request, users, service.get(item_id), item_id)
 
     async def read_form(request: Request) -> dict[str, str]:
         form = await request.form()
         return {name: str(form.get(name, "")) for name in fields}
 
     @router.post("/new")
-    async def create_item(request: Request, service: service_dep):
+    async def create_item(request: Request, service: service_dep, users: UserServiceDep):
         values = await read_form(request)
         try:
             data = create.model_validate(values)
         except ValidationError as error:
-            return form_page(request, values, error=error)
+            return form_page(request, users, values, error=error)
         service.create(data)
         return redirect(base)
 
     @router.post("/{item_id}/edit")
-    async def save_item(request: Request, item_id: OrderId, service: service_dep):
+    async def save_item(request: Request, item_id: OrderId, service: service_dep,
+                        users: UserServiceDep):
         values = await read_form(request)
         try:
             data = replace.model_validate(values)
         except ValidationError as error:
-            return form_page(request, values, item_id, error)
+            return form_page(request, users, values, item_id, error)
         service.replace(item_id, data)
         return redirect(base)
 
@@ -75,4 +76,4 @@ user_pages = catalog_router("user", UserServiceDep, UserCreate, UserReplace,
                             {"full_name": "نام کامل", "email": "ایمیل"}, "کاربر", "کاربران")
 book_pages = catalog_router("book", BookServiceDep, BookCreate, BookReplace,
                             {"title": "عنوان", "author": "نویسنده", "publication_year": "سال انتشار", "price": "قیمت",
-                             "created_by": "ثبت‌کننده (شناسه‌ی کاربر)"}, "کتاب", "کتاب‌ها")
+                             "created_by": "ثبت‌کننده"}, "کتاب", "کتاب‌ها")
