@@ -2,7 +2,7 @@
 {% block title %}{{ plural }}{% endblock %}
 {% block content %}
 <h1>{{ plural }}</h1>
-<p><a class="button" href="{{ base }}/new">{{ title }} جدید</a></p>
+{% if request.state.user.is_admin %}<p><a class="button" href="{{ base }}/new">{{ title }} جدید</a></p>{% endif %}
 {% if items %}
 <div class="scroll"><table>
   <tr><th>شناسه</th>{% for name, label in fields.items() %}<th>{{ "ثبت‌کننده" if name == "created_by" else label }}</th>{% endfor %}<th></th></tr>
@@ -10,13 +10,13 @@
   <tr>
     <td>{{ item.id }}</td>
     {% for name in fields %}<td><bdi>{{ item.creator.full_name if name == "created_by" else (item[name] if item[name] is not none else "-") }}</bdi></td>{% endfor %}
-    <td class="actions">
+    {% if request.state.user.is_admin %}<td class="actions">
       <a href="{{ base }}/{{ item.id }}/edit">ویرایش</a>
       <form method="post" action="{{ base }}/{{ item.id }}/delete" onsubmit="return confirm('{{ title }} {{ item.id }} حذف شود؟')">
         <input type="hidden" name="csrf_token" value="{{ request.state.csrf_token }}">
         <button class="button danger">حذف</button>
       </form>
-    </td>
+    </td>{% else %}<td></td>{% endif %}
   </tr>
   {% endfor %}
 </table></div>

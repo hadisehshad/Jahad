@@ -28,3 +28,13 @@ class UserRead(BaseModel):
     id: int
     full_name: str
     email: str
+    role: str
+
+
+class UserRegister(UserReplace):
+    password: Annotated[str, StringConstraints(min_length=8, max_length=128)]
+
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str = "bearer"

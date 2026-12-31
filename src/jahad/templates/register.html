@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}ثبت‌نام{% endblock %}
+{% block content %}
+<h1>ثبت‌نام</h1>
+{% if errors.form %}<p class="error" role="alert">{{ errors.form }}</p>{% endif %}
+<form class="card" method="post">
+  <input type="hidden" name="csrf_token" value="{{ request.state.csrf_token }}">
+  <label>نام کامل
+    <input name="full_name" type="text" value="{{ values.full_name }}" required dir="auto">
+    {% if errors.full_name %}<span class="error">{{ errors.full_name }}</span>{% endif %}
+  </label>
+  <label>ایمیل
+    <input name="email" type="email" value="{{ values.email }}" required dir="auto">
+    {% if errors.email %}<span class="error">{{ errors.email }}</span>{% endif %}
+  </label>
+  <label>رمز عبور (حداقل ۸ کاراکتر)
+    <input name="password" type="password" value="" required dir="auto">
+    {% if errors.password %}<span class="error">{{ errors.password }}</span>{% endif %}
+  </label>
+  <div class="actions"><button class="button">ثبت‌نام</button><a href="/login">ورود</a></div>
+</form>
+{% endblock %}

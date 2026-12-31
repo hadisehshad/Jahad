@@ -7,6 +7,7 @@
 <form class="card" method="post">
   <input type="hidden" name="csrf_token" value="{{ request.state.csrf_token }}">
   {% for name, label, options in [("user_id", "کاربر", users), ("book_id", "کتاب", books)] %}
+  {% if name != "user_id" or request.state.user.is_admin %}
   <label>{{ label }}
     <select name="{{ name }}" required>
       <option value="">انتخاب کنید…</option>
@@ -14,6 +15,7 @@
     </select>
     {% if errors[name] %}<span class="error">{{ errors[name] }}</span>{% endif %}
   </label>
+  {% endif %}
   {% endfor %}
   {% for name, label, attrs in [
     ("quantity", "تعداد", 'type="number" min="1" max="100000" step="1"')] %}
@@ -22,12 +24,14 @@
     {% if errors[name] %}<span class="error">{{ errors[name] }}</span>{% endif %}
   </label>
   {% endfor %}
+  {% if request.state.user.is_admin %}
   <label>وضعیت
     <select name="status">
       {% for s in statuses %}<option value="{{ s.value }}" {% if values["status"] == s.value %}selected{% endif %}>{{ status_labels[s.value] }}</option>{% endfor %}
     </select>
     {% if errors.status %}<span class="error">{{ errors.status }}</span>{% endif %}
   </label>
+  {% endif %}
   <div class="actions">
     <button class="button">{{ "ذخیره‌ی تغییرات" if order_id else "ثبت سفارش" }}</button>
     <a href="{{ '/web/orders/%d'|format(order_id) if order_id else '/web/orders' }}">انصراف</a>

@@ -12,8 +12,8 @@ class CrudRepository:
         self.session = session
         self.model = model
 
-    def list(self, skip: int = 0, limit: int | None = None) -> Sequence[Any]:
-        query = select(self.model).order_by(self.model.id.desc()).offset(skip).limit(limit)
+    def list(self, skip: int = 0, limit: int | None = None, **filters: Any) -> Sequence[Any]:
+        query = select(self.model).filter_by(**filters).order_by(self.model.id.desc()).offset(skip).limit(limit)
         return self.session.scalars(query).all()
 
     def get(self, item_id: int, model: type[Base] | None = None) -> Any:

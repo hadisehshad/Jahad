@@ -1,12 +1,14 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Path, Query, status
+from fastapi import APIRouter, Depends, Path, Query, status
 
 from jahad.schemas.user import UserCreate, UserRead, UserReplace, UserUpdate
+from jahad.services.auth import require_admin
 from jahad.services.idempotency import IdempotencyDep
 from jahad.services.user import UserServiceDep
 
-router = APIRouter(prefix="/api/users", tags=["users"])
+router = APIRouter(prefix="/api/users", tags=["users"],
+                   dependencies=[Depends(require_admin)])
 
 MAX_ID = 2_147_483_647
 ItemId = Annotated[int, Path(ge=1, le=MAX_ID)]

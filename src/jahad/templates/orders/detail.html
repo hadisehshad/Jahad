@@ -12,6 +12,7 @@
   <dt>تاریخ ایجاد</dt><dd><bdi>{{ order.created_at.strftime("%Y-%m-%d %H:%M %Z") }}</bdi></dd>
   <dt>آخرین تغییر</dt><dd><bdi>{{ order.updated_at.strftime("%Y-%m-%d %H:%M %Z") }}</bdi></dd>
 </dl>
+{% if request.state.user.is_admin or order.status.value == "pending" %}
 <div class="actions">
   <a class="button" href="/web/orders/{{ order.id }}/edit">ویرایش سفارش</a>
   <form method="post" action="/web/orders/{{ order.id }}/delete" onsubmit="return confirm('سفارش {{ order.id }} حذف شود؟')">
@@ -19,4 +20,5 @@
     <button class="button danger">حذف سفارش</button>
   </form>
 </div>
+{% endif %}
 {% endblock %}
