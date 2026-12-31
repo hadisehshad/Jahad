@@ -1,77 +1,62 @@
 # جهاد
 
-پروژه‌ی پایانی جهاد دانشگاهی شریف که یک سامانه‌ی تحت وب برای مدیریت سفارش کتاب است. در این سامانه می‌توان کاربران، کتاب‌ها و سفارش‌ها را ثبت، مشاهده، ویرایش و حذف کرد و هر سفارش مشخص می‌کند کدام کاربر چه کتابی و به چه تعداد سفارش داده است.
+پروژه‌ی پایانی جهاد دانشگاهی شریف: سامانه‌ی تحت وب مدیریت سفارش کتاب با رابط کاربری فارسی و REST API.
 
 **توسعه‌دهنده:** حدیثه شاد  
-**استاد:** اکبر عطایی‌فرد  
+**استاد:** اکبر عطایی‌فرد
 
 [![دموی پروژه](docs/demo.gif)](https://github.com/hadisehshad/Jahad/raw/refs/heads/main/docs/demo.mp4)
 
 ## امکانات
 
-- مدیریت کاربران، کتاب‌ها و سفارش‌ها از طریق REST API
-- معماری لایه‌ای و منظم برای نگهداری و توسعه‌ی آسان
-- ذخیره‌ی داده‌ها در PostgreSQL با روابط مشخص بین کاربران، کتاب‌ها و سفارش‌ها
-- اعتبارسنجی ورودی‌ها و برگرداندن کدهای وضعیت مناسب، مانند 409 برای داده‌ی تکراری و 422 برای داده‌ی نامعتبر
-- پشتیبانی از Idempotency برای جلوگیری از ثبت دوباره‌ی درخواست‌های تکراری ([توضیحات کامل](docs/idempotency.md))
-- محافظت CSRF برای فرم‌ها
-- مستندات خودکار API و تست‌های خودکار
-- اجرای آسان با Docker Compose
-- دارای Web UI فارسی
+- مدیریت کاربران، کتاب‌ها و سفارش‌ها
+- ثبت‌نام و ورود، با دو نقش «ادمین» و «کاربر»
+- REST API با توکن Bearer و صفحه‌های وب با کوکی و محافظت CSRF
+- اعتبارسنجی ورودی‌ها و کدهای وضعیت مناسب
+- پشتیبانی از Idempotency ([توضیحات](docs/idempotency.md))
+- معماری لایه‌ای، تست خودکار و اجرا با Docker Compose
 
-## تکنولوژی‌ها
-
-Python 3.12+، FastAPI، Pydantic v2 و Pydantic Settings، SQLAlchemy 2، PostgreSQL 17، Psycopg 3، Alembic، Jinja2، Uvicorn، Pytest، HTTPX و Docker Compose.
-
-## ساختار پروژه
-
-```text
-src/jahad/
-  core/          settings and database sessions
-  models/        SQLAlchemy entities
-  schemas/       request and response validation
-  repositories/  database queries
-  services/      business logic
-  routers/       REST API (order.py) and HTML pages (pages.py)
-  templates/  static/
-migrations/      Alembic revisions
-tests/
-```
-
-## پیش‌نیازها
-
-پیش‌نیازها Python 3.12+ و PostgreSQL 17 هستند که می‌توان با استفاده از Docker (به همراه Docker Compose) هم استفاده کرد.
+**تکنولوژی‌ها:** Python 3.12+، FastAPI، Pydantic v2، SQLAlchemy 2، PostgreSQL 17، Alembic، Jinja2، Pytest
 
 ## راه‌اندازی
-
-**۱- کلون‌کردن سورس**
 
 ```bash
 git clone https://github.com/hadisehshad/Jahad.git
 cd Jahad
+cp .env.example .env
 ```
-**۲- ایجاد دیتابیس**
-```bash
-sudo -u postgres psql
-CREATE USER jahad WITH PASSWORD 'jahad';
-CREATE DATABASE jahad OWNER jahad;
-uv run alembic upgrade head
-```
-**۳- تنظیمات محیط**
+
+پیش از اجرا، مقدار `SECRET_KEY` را در `.env` قرار دهید. برای ساختن آن:
 
 ```bash
-cp .env.example .env
+python -c "import secrets; print(secrets.token_urlsafe(48))"
 ```
 
 | متغیر | کاربرد |
 |---|---|
-| `APP_NAME` | عنوانی که در مستندات API نمایش داده می‌شود |
-| `DATABASE_URL` | آدرس پایگاه داده برای SQLAlchemy |
-| `POSTGRES_DB`، `POSTGRES_USER`، `POSTGRES_PASSWORD` | مورد استفاده‌ی کانتینر پایگاه داده |
+| `SECRET_KEY` | امضای توکن‌ها؛ اجباری و حداقل ۳۲ کاراکتر |
+| `DATABASE_URL` | آدرس پایگاه داده؛ اجباری |
+| `APP_NAME` | عنوان مستندات API |
+| `POSTGRES_DB`، `POSTGRES_USER`، `POSTGRES_PASSWORD` | تنظیمات کانتینر پایگاه داده |
 
-**۴- اجرا بدون Docker**
+### با Docker Compose
 
-پایگاه داده را بسازید، سپس میزبان را در `DATABASE_URL` از `db` به `localhost` تغییر دهید.
+```bash
+docker compose up --build
+```
+
+مهاجرت‌ها خودکار اجرا می‌شوند. برنامه در http://localhost:8000 در دسترس است.
+
+### بدون Docker
+
+به Python 3.12+ و PostgreSQL 17 نیاز دارید. ابتدا دیتابیس را بسازید (`sudo -u postgres psql`):
+
+```sql
+CREATE USER jahad WITH PASSWORD 'jahad_password';
+CREATE DATABASE jahad OWNER jahad;
+```
+
+در `DATABASE_URL` میزبان `db` را به `localhost` تغییر دهید و سپس:
 
 ```bash
 python -m venv .venv
@@ -81,16 +66,91 @@ alembic upgrade head
 uvicorn jahad.main:app --reload
 ```
 
- **۵- اجرا با Docker Compose**
+## حساب ادمین پیش‌فرض
 
+- ایمیل: `admin@jahad.ir`
+- رمز: `12345678`
+
+> **هشدار:** این حساب فقط برای توسعه‌ی محلی است. پیش از استقرار، رمز آن را عوض کنید.
+
+## ساخت کاربر و تغییر رمز
+
+دستور زیر کاربر جدید می‌سازد یا رمز کاربر موجود را تغییر می‌دهد. با `--admin` کاربر ادمین می‌شود.
 
 ```bash
-docker compose up --build
+python -m jahad.create_user admin@jahad.ir --admin
+# با Docker:
+docker compose exec api python -m jahad.create_user admin@jahad.ir --admin
 ```
 
-کار تمام است، آدرس http://localhost:8000 را باز کنید.  
-**نام کاربری ادمین:** admin@jahad.ir  
-**پسورد ادمین:** 12345678  
+کاربری که ادمین از پنل یا `/api/users` می‌سازد رمز ندارد. تا وقتی با این دستور رمز نگیرد نمی‌تواند وارد شود.
+
+## سطح دسترسی
+
+| عملیات | کاربر | ادمین |
+|---|---|---|
+| دیدن کتاب‌ها | بله | بله |
+| افزودن، ویرایش و حذف کتاب | خیر | بله |
+| مدیریت کاربران | خیر | بله |
+| دیدن سفارش‌ها | فقط خودش | همه |
+| ثبت سفارش | برای خودش، با وضعیت `pending` | برای هر کاربر |
+| ویرایش و حذف سفارش | فقط سفارش `pending` خودش | همه |
+
+وضعیت‌های سفارش: `pending` (در انتظار)، `paid` (پرداخت‌شده)، `shipped` (ارسال‌شده) و `cancelled` (لغوشده). کاربر عادی سفارش خود را فقط از طریق API می‌تواند لغو کند.
+
+قیمت واحد هنگام ثبت از کتاب خوانده می‌شود و با تغییر بعدی قیمت کتاب عوض نمی‌شود.
+
+## API
+
+| متد | مسیر | کاربرد |
+|---|---|---|
+| POST | `/api/auth/register` | ثبت‌نام (`full_name`، `email`، `password` با حداقل ۸ کاراکتر) |
+| POST | `/api/auth/token` | دریافت توکن (فرم `username` و `password`) |
+| GET | `/api/auth/me` | کاربر فعلی |
+| GET, POST | `/api/orders`، `/api/books`، `/api/users` | فهرست و ایجاد |
+| GET, PUT, PATCH, DELETE | `/api/{orders,books,users}/{id}` | دیدن، جایگزینی، تغییر و حذف |
+| GET | `/health` | بررسی سلامت |
+
+فهرست‌ها پارامترهای `skip` و `limit` دارند (`limit` از ۱ تا ۱۰۰، پیش‌فرض ۵۰). مستندات کامل در `/docs` و `/redoc` است.
+
+### نمونه‌ی درخواست
+
+توکن ۸ ساعت اعتبار دارد:
+
+```bash
+curl -X POST http://localhost:8000/api/auth/token \
+  -d "username=admin@jahad.ir&password=12345678"
+
+TOKEN="مقدار access_token"
+
+curl -X POST http://localhost:8000/api/orders \
+  -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -H "Idempotency-Key: order-001" \
+  -d '{"book_id":1,"quantity":2}'
+
+curl -X PATCH http://localhost:8000/api/orders/1 \
+  -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"status":"paid"}'
+```
+
+### Idempotency
+
+`POST` به `/api/orders`، `/api/books` و `/api/users` هدر اختیاری `Idempotency-Key` را می‌پذیرد. تکرار درخواست با همان کلید و داده، پاسخ اول را برمی‌گرداند. همان کلید با داده‌ی متفاوت خطای 422 می‌دهد. کلیدها منقضی نمی‌شوند.
+
+### کدهای وضعیت
+
+| کد | معنی |
+|---|---|
+| 200 / 201 / 204 | موفق / ایجاد شد / حذف شد |
+| 401 | وارد نشده‌اید یا توکن نامعتبر است |
+| 403 | دسترسی ندارید یا توکن CSRF نامعتبر است |
+| 404 | رکورد پیدا نشد (یا متعلق به شما نیست) |
+| 409 | داده‌ی تکراری یا حذف رکوردِ در حال استفاده |
+| 422 | ورودی یا شناسه‌ی نامعتبر |
+
+## صفحه‌های وب
+
+`/login`، `/register`، `/` (داشبورد)، `/web/books`، `/web/users` و `/web/orders`
 
 ## مهاجرت پایگاه داده
 
@@ -100,64 +160,28 @@ alembic downgrade -1
 alembic revision --autogenerate -m "describe the change"
 ```
 
-یک مهاجرت اولیه که همه‌ی جدول‌ها را می‌سازد در پروژه قرار دارد.
+مهاجرت‌ها به ترتیب: جدول‌های اولیه، سال انتشار کتاب، احراز هویت و داده‌ی پیش‌فرض (ادمین و پنج کتاب).
 
-## کاربران و کتاب‌ها
-
-مسیرهای `/api/users` و `/api/books` همان عملیات سفارش‌ها را دارند و صفحه‌هایشان `/web/users` و `/web/books` است. هر سفارش به `user_id` و `book_id` و هر کتاب به `created_by` (یک کاربر) وصل است.
-
-## Idempotency
-
-درخواست `POST` به `/api/users`، `/api/books` و `/api/orders` هدر اختیاری `Idempotency-Key` را می‌پذیرد. تکرار یک درخواست موفق با همان کلید و همان داده، پاسخ اول را برمی‌گرداند و رکورد جدیدی نمی‌سازد. همان کلید با داده‌ی متفاوت خطای 422 می‌دهد. کلیدها منقضی نمی‌شوند.
-([توضیحات کامل را در اینجا بخوانید](docs/idempotency.md))
-
-## کدهای وضعیت
-
-| کد | زمان بازگشت |
-|---|---|
-| 200 / 201 / 204 | دریافت یا به‌روزرسانی / ایجاد / حذف موفق |
-| 404 | رکورد پیدا نشد |
-| 409 | ایمیل، کتاب یا سفارش `pending` تکراری، یا حذف رکوردِ در حال استفاده |
-| 422 | ورودی نامعتبر، یا شناسه‌ای که وجود ندارد |
-
-## مسیرهای API
-
-| متد | مسیر | نتیجه |
-|---|---|---|
-| GET | `/api/orders?skip=0&limit=50` | فهرست سفارش‌ها (limit از ۱ تا ۱۰۰) |
-| GET | `/api/orders/{order_id}` | یک سفارش، یا خطای 404 |
-| POST | `/api/orders` | کد 201 به همراه سفارش جدید |
-| PUT | `/api/orders/{order_id}` | جایگزینی همه‌ی فیلدها |
-| PATCH | `/api/orders/{order_id}` | تغییر فیلدهای ارسال‌شده |
-| DELETE | `/api/orders/{order_id}` | کد 204، یا خطای 404 |
-| GET | `/health` | `{"status": "ok"}` |
-
-مستندات: `/docs`، `/redoc` و `/openapi.json`.
-
-## صفحه‌های وب
-
-- `/`
-- `/web/orders`
-- `/web/orders/new`
-- `/web/orders/{order_id}`
-- `/web/orders/{order_id}/edit`
-
-## اجرای تست‌ها
+## تست
 
 ```bash
 pytest
 ```
 
-تست‌ها از SQLite درون‌حافظه‌ای استفاده می‌کنند و به سرور پایگاه داده نیاز ندارند.
+تست‌ها روی SQLite درون‌حافظه‌ای اجرا می‌شوند و به سرور پایگاه داده نیاز ندارند.
 
-## نمونه‌ی درخواست‌ها
+## ساختار پروژه
 
-ابتدا یک کاربر و یک کتاب بسازید.
-
-
-```bash
-curl -X POST http://localhost:8000/api/orders -H "Content-Type: application/json" \
-  -d '{"user_id":1,"book_id":1,"quantity":2,"unit_price":"19.99"}'
-curl -X PATCH http://localhost:8000/api/orders/1 -H "Content-Type: application/json" -d '{"status":"paid"}'
-curl -X DELETE http://localhost:8000/api/orders/1
+```text
+src/jahad/
+  core/          تنظیمات، پایگاه داده و امنیت
+  models/        مدل‌های SQLAlchemy
+  schemas/       اعتبارسنجی ورودی و خروجی
+  repositories/  کوئری‌ها
+  services/      منطق برنامه
+  routers/       API و صفحه‌های HTML
+  templates/     قالب‌ها
+  static/        فایل‌های CSS
+migrations/      مهاجرت‌های Alembic
+tests/
 ```
