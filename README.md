@@ -50,8 +50,14 @@ tests/
 git clone https://github.com/hadisehshad/Jahad.git
 cd Jahad
 ```
-
-**۲- تنظیمات محیط**
+**۲- ایجاد دیتابیس**
+```bash
+sudo -u postgres psql
+CREATE USER jahad WITH PASSWORD 'jahad';
+CREATE DATABASE jahad OWNER jahad;
+uv run alembic upgrade head
+```
+**۳- تنظیمات محیط**
 
 ```bash
 cp .env.example .env
@@ -62,12 +68,10 @@ cp .env.example .env
 | `APP_NAME` | عنوانی که در مستندات API نمایش داده می‌شود |
 | `DATABASE_URL` | آدرس پایگاه داده برای SQLAlchemy |
 | `POSTGRES_DB`، `POSTGRES_USER`، `POSTGRES_PASSWORD` | مورد استفاده‌ی کانتینر پایگاه داده |
-ی
+
 ## اجرا بدون Docker
 
 پایگاه داده را بسازید، سپس میزبان را در `DATABASE_URL` از `db` به `localhost` تغییر دهید.
-
-<div dir="ltr">
 
 ```bash
 python -m venv .venv
@@ -77,31 +81,22 @@ alembic upgrade head
 uvicorn jahad.main:app --reload
 ```
 
-</div>
+ اجرا با Docker Compose
 
-## اجرا با Docker Compose
-
-<div dir="ltr">
 
 ```bash
 docker compose up --build
 ```
 
-</div>
-
 آدرس http://localhost:8000 را باز کنید. مهاجرت‌ها خودکار اجرا می‌شوند.
 
 ## مهاجرت پایگاه داده
-
-<div dir="ltr">
 
 ```bash
 alembic upgrade head
 alembic downgrade -1
 alembic revision --autogenerate -m "describe the change"
 ```
-
-</div>
 
 یک مهاجرت اولیه که همه‌ی جدول‌ها را می‌سازد در پروژه قرار دارد.
 
@@ -147,13 +142,9 @@ alembic revision --autogenerate -m "describe the change"
 
 ## اجرای تست‌ها
 
-<div dir="ltr">
-
 ```bash
 pytest
 ```
-
-</div>
 
 تست‌ها از SQLite درون‌حافظه‌ای استفاده می‌کنند و به سرور پایگاه داده نیاز ندارند.
 
@@ -161,7 +152,6 @@ pytest
 
 ابتدا یک کاربر و یک کتاب بسازید.
 
-<div dir="ltr">
 
 ```bash
 curl -X POST http://localhost:8000/api/orders -H "Content-Type: application/json" \
@@ -169,11 +159,3 @@ curl -X POST http://localhost:8000/api/orders -H "Content-Type: application/json
 curl -X PATCH http://localhost:8000/api/orders/1 -H "Content-Type: application/json" -d '{"status":"paid"}'
 curl -X DELETE http://localhost:8000/api/orders/1
 ```
-
-</div>
-
-## نکته‌ی امنیتی
-
-فرم‌های وب با CSRF Token محافظت می‌شوند. برنامه احراز هویت ندارد؛ پیش از قرار دادن آن روی اینترنت آن را اضافه کنید.
-
-</div>
