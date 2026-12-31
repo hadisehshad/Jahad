@@ -10,7 +10,7 @@ def test_create_order(client, payload):
 
 @pytest.mark.parametrize("field,value", [
     ("user_id", 999), ("book_id", "x"), ("quantity", 0), ("quantity", 100_001),
-    ("unit_price", "-1"), ("unit_price", "1.999"), ("status", "lost"),
+    ("unit_price", "1"), ("status", "lost"),
 ])
 def test_reject_invalid_data(client, payload, field, value):
     assert client.post("/api/orders", json={**payload, field: value}).status_code == 422
@@ -132,3 +132,10 @@ def test_reject_missing_or_wrong_csrf_token(client, url):
     client.get("/")
     assert client.post(url).status_code == 403
     assert client.post(url, data={"csrf_token": "wrong"}).status_code == 403
+
+
+def test_price_comes_from_book(client, order, payload):
+    assert order["unit_price"] == "19.99"
+    url = f"/api/orders/{order['id']}"
+    client.patch(f"/api/books/{payload['book_id']}", json={"price": "30"})
+    assert client.patch(url, json={"quantity": 3}).json()["unit_price"] == "19.99"

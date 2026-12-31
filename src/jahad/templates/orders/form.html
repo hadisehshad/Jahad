@@ -10,14 +10,13 @@
   <label>{{ label }}
     <select name="{{ name }}" required>
       <option value="">انتخاب کنید…</option>
-      {% for o in options %}<option value="{{ o.id }}" {% if values[name]|string == o.id|string %}selected{% endif %}>{{ o.full_name if name == "user_id" else o.title ~ " - " ~ o.author }}</option>{% endfor %}
+      {% for o in options %}<option value="{{ o.id }}" {% if values[name]|string == o.id|string %}selected{% endif %}>{{ o.full_name if name == "user_id" else o.title ~ " - " ~ o.author ~ " (" ~ o.price ~ ")" }}</option>{% endfor %}
     </select>
     {% if errors[name] %}<span class="error">{{ errors[name] }}</span>{% endif %}
   </label>
   {% endfor %}
   {% for name, label, attrs in [
-    ("quantity", "تعداد", 'type="number" min="1" max="100000" step="1"'),
-    ("unit_price", "قیمت واحد", 'type="number" min="0.01" max="9999999999.99" step="0.01"')] %}
+    ("quantity", "تعداد", 'type="number" min="1" max="100000" step="1"')] %}
   <label>{{ label }}
     <input name="{{ name }}" value="{{ values[name] }}" required {{ attrs|safe }}>
     {% if errors[name] %}<span class="error">{{ errors[name] }}</span>{% endif %}

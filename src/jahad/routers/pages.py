@@ -43,14 +43,12 @@ def order_form(
     user_id: Annotated[str, Form()] = "",
     book_id: Annotated[str, Form()] = "",
     quantity: Annotated[str, Form()] = "",
-    unit_price: Annotated[str, Form()] = "",
     status: Annotated[str, Form()] = "",
 ) -> dict[str, str]:
     return {
         "user_id": user_id,
         "book_id": book_id,
         "quantity": quantity,
-        "unit_price": unit_price,
         "status": status,
     }
 

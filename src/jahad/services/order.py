@@ -1,6 +1,8 @@
-from typing import Annotated
+from collections.abc import Callable
+from typing import Annotated, Any
 
 from fastapi import Depends
+from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from jahad.core.database import get_db
@@ -13,6 +15,24 @@ from jahad.services.base import CrudService
 
 class OrderService(CrudService):
     references = {"user_id": User, "book_id": Book}
+
+    def create(self, data: BaseModel, before_commit: Callable[[Any], None] | None = None) -> Any:
+        values = self._checked(data.model_dump())
+        values["unit_price"] = self.repository.get(values["book_id"], Book).price
+        return self.repository.add(values, before_commit)
+
+    def replace(self, item_id: int, data: BaseModel) -> Any:
+        return self._change(item_id, data.model_dump())
+
+    def update(self, item_id: int, data: BaseModel) -> Any:
+        return self._change(item_id, data.model_dump(exclude_unset=True))
+
+    def _change(self, order_id: int, changes: dict[str, Any]) -> Any:
+        order = self.get(order_id)
+        changes = self._checked(changes)
+        if changes.get("book_id", order.book_id) != order.book_id:
+            changes["unit_price"] = self.repository.get(changes["book_id"], Book).price
+        return self.repository.update(order, changes) if changes else order
 
     def stats(self) -> dict[str, int]:
         counts = self.repository.count_by_status()
