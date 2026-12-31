@@ -1,5 +1,3 @@
-<div dir="rtl">
-
 # جهاد
 
 پروژه‌ی پایانی جهاد دانشگاهی شریف که یک سامانه‌ی تحت وب برای مدیریت سفارش کتاب است. در این سامانه می‌توان کاربران، کتاب‌ها و سفارش‌ها را ثبت، مشاهده، ویرایش و حذف کرد و هر سفارش مشخص می‌کند کدام کاربر چه کتابی و به چه تعداد سفارش داده است.
@@ -27,8 +25,6 @@ Python 3.12+، FastAPI، Pydantic v2 و Pydantic Settings، SQLAlchemy 2، Postg
 
 ## ساختار پروژه
 
-<div dir="ltr">
-
 ```text
 src/jahad/
   core/          settings and database sessions
@@ -42,32 +38,24 @@ migrations/      Alembic revisions
 tests/
 ```
 
-</div>
-
 ## پیش‌نیازها
 
-Docker به همراه Docker Compose، یا Python 3.12+ و PostgreSQL 17.
+پیش‌نیازها Python 3.12+ و PostgreSQL 17 هستند که می‌توان با استفاده از Docker (به همراه Docker Compose) هم استفاده کرد.
 
-## نصب
+## راه‌اندازی
 
-<div dir="ltr">
+کلون‌کردن سورس
 
 ```bash
 git clone https://github.com/hadisehshad/Jahad.git
 cd Jahad
 ```
 
-</div>
-
-## تنظیمات محیط
-
-<div dir="ltr">
-
+تنظیمات محیط
+  
 ```bash
 cp .env.example .env
 ```
-
-</div>
 
 | متغیر | کاربرد |
 |---|---|
