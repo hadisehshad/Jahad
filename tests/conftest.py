@@ -33,7 +33,7 @@ def client():
 def payload(client):
     user = client.post("/api/users", json={"full_name": "Sara Ahmadi", "email": "sara@example.com"}).json()
     book = client.post("/api/books", json={"title": "Clean Code", "author": "Robert Martin",
-                                           "price": "19.99", "created_by": user["id"]}).json()
+                                           "price": "19.99", "publication_year": 2008, "created_by": user["id"]}).json()
     return {"user_id": user["id"], "book_id": book["id"], "quantity": 2, "status": "pending"}
 
 

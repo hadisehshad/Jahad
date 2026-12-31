@@ -6,7 +6,7 @@
   <input type="hidden" name="csrf_token" value="{{ request.state.csrf_token }}">
   {% for name, label in fields.items() %}
   <label>{{ label }}
-    <input name="{{ name }}" value="{{ values[name] }}" required dir="auto">
+    <input name="{{ name }}" value="{{ values[name] if values[name] is not none else '' }}" required dir="auto">
     {% if errors[name] %}<span class="error">{{ errors[name] }}</span>{% endif %}
   </label>
   {% endfor %}

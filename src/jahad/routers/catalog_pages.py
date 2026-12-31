@@ -74,5 +74,5 @@ def catalog_router(kind: str, service_dep: Any, create: type[BaseModel],
 user_pages = catalog_router("user", UserServiceDep, UserCreate, UserReplace,
                             {"full_name": "نام کامل", "email": "ایمیل"}, "کاربر", "کاربران")
 book_pages = catalog_router("book", BookServiceDep, BookCreate, BookReplace,
-                            {"title": "عنوان", "author": "نویسنده", "price": "قیمت",
+                            {"title": "عنوان", "author": "نویسنده", "publication_year": "سال انتشار", "price": "قیمت",
                              "created_by": "ثبت‌کننده (شناسه‌ی کاربر)"}, "کتاب", "کتاب‌ها")

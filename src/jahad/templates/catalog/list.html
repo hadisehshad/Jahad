@@ -9,7 +9,7 @@
   {% for item in items %}
   <tr>
     <td>{{ item.id }}</td>
-    {% for name in fields %}<td><bdi>{{ item.creator.full_name if name == "created_by" else item[name] }}</bdi></td>{% endfor %}
+    {% for name in fields %}<td><bdi>{{ item.creator.full_name if name == "created_by" else (item[name] if item[name] is not none else "-") }}</bdi></td>{% endfor %}
     <td class="actions">
       <a href="{{ base }}/{{ item.id }}/edit">ویرایش</a>
       <form method="post" action="{{ base }}/{{ item.id }}/delete" onsubmit="return confirm('{{ title }} {{ item.id }} حذف شود؟')">

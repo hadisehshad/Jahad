@@ -14,6 +14,7 @@ class Book(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     title: Mapped[str] = mapped_column(String(120))
     author: Mapped[str] = mapped_column(String(120))
+    publication_year: Mapped[int | None]
     price: Mapped[Decimal] = mapped_column(Numeric(12, 2))
     created_by: Mapped[int] = mapped_column(ForeignKey("users.id"))
     creator: Mapped[User] = relationship(lazy="joined")

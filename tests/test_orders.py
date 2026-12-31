@@ -83,7 +83,7 @@ def test_conflicts(client, order, payload):
 
 @pytest.mark.parametrize("kind,body", [
     ("users", {"full_name": "Ali", "email": "bad"}),
-    ("books", {"title": "Book", "author": "Author", "price": "1", "created_by": 999}),
+    ("books", {"title": "Book", "author": "Author", "price": "1", "publication_year": 2000, "created_by": 999}),
 ])
 def test_invalid_users_and_books(client, kind, body):
     assert client.post(f"/api/{kind}", json=body).status_code == 422
@@ -117,7 +117,7 @@ def test_idempotent_order(client, payload):
 
 @pytest.mark.parametrize("kind,body", [
     ("users", {"full_name": "Nima", "email": "nima@example.com"}),
-    ("books", {"title": "Dune", "author": "Herbert", "price": "5", "created_by": 1}),
+    ("books", {"title": "Dune", "author": "Herbert", "price": "5", "publication_year": 1965, "created_by": 1}),
 ])
 def test_idempotent_user_and_book(client, payload, kind, body):
     headers = {"Idempotency-Key": "xyz"}
@@ -139,3 +139,9 @@ def test_price_comes_from_book(client, order, payload):
     url = f"/api/orders/{order['id']}"
     client.patch(f"/api/books/{payload['book_id']}", json={"price": "30"})
     assert client.patch(url, json={"quantity": 3}).json()["unit_price"] == "19.99"
+
+
+@pytest.mark.parametrize("year", [0, 2101, "abc"])
+def test_reject_invalid_publication_year(client, payload, year):
+    url = f"/api/books/{payload['book_id']}"
+    assert client.patch(url, json={"publication_year": year}).status_code == 422
