@@ -69,7 +69,7 @@ cp .env.example .env
 | `DATABASE_URL` | آدرس پایگاه داده برای SQLAlchemy |
 | `POSTGRES_DB`، `POSTGRES_USER`، `POSTGRES_PASSWORD` | مورد استفاده‌ی کانتینر پایگاه داده |
 
-## اجرا بدون Docker
+**۴- اجرا بدون Docker**
 
 پایگاه داده را بسازید، سپس میزبان را در `DATABASE_URL` از `db` به `localhost` تغییر دهید.
 
@@ -81,7 +81,7 @@ alembic upgrade head
 uvicorn jahad.main:app --reload
 ```
 
- اجرا با Docker Compose
+ **۵- اجرا با Docker Compose**
 
 
 ```bash
