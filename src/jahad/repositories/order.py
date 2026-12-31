@@ -11,8 +11,8 @@ class OrderRepository(CrudRepository):
     def __init__(self, session: Session) -> None:
         super().__init__(session, Order)
 
-    def count_by_status(self) -> dict[OrderStatus, int]:
-        query = select(Order.status, func.count()).group_by(Order.status)
+    def count_by_status(self, **filters: Any) -> dict[OrderStatus, int]:
+        query = select(Order.status, func.count()).filter_by(**filters).group_by(Order.status)
         return {status: count for status, count in self.session.execute(query)}
 
     def update(self, item: Order, data: dict[str, Any]) -> Order:

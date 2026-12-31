@@ -1,5 +1,6 @@
 from functools import lru_cache
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -8,6 +9,7 @@ class Settings(BaseSettings):
 
     app_name: str = "Jahad API"
     database_url: str
+    secret_key: str = Field(min_length=32)
 
 
 @lru_cache

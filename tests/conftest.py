@@ -1,6 +1,7 @@
 import os
 
 os.environ["DATABASE_URL"] = "sqlite://"
+os.environ["SECRET_KEY"] = "test-only-secret-key-at-least-32-chars"
 
 import pytest
 from fastapi.testclient import TestClient
@@ -9,7 +10,9 @@ from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 
 from jahad.core.database import Base, get_db
+from jahad.core.security import create_token, hash_password
 from jahad.main import app
+from jahad.models.user import User
 
 
 @pytest.fixture
@@ -22,8 +25,15 @@ def client():
         with Session(engine, expire_on_commit=False) as session:
             yield session
 
+    with Session(engine) as session:
+        session.add(User(id=1, full_name="Admin", email="admin@example.com", role="admin",
+                         password_hash=hash_password("admin-password")))
+        session.commit()
+
     app.dependency_overrides[get_db] = override_get_db
     with TestClient(app) as test_client:
+        test_client.headers["Authorization"] = f"Bearer {create_token(1)}"
+        test_client.cookies.set("session", create_token(1))
         yield test_client
     app.dependency_overrides.clear()
     engine.dispose()

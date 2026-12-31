@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from jahad.core.database import get_db
 from jahad.models.idempotency import IdempotencyRecord
+from jahad.services.auth import CurrentUser
 from jahad.services.base import CrudService, InvalidReferenceError
 
 
@@ -40,9 +41,10 @@ class Idempotency:
 def get_idempotency(
     request: Request,
     session: Annotated[Session, Depends(get_db)],
+    user: CurrentUser,
     idempotency_key: Annotated[str | None, Header(min_length=1, max_length=200)] = None,
 ) -> Idempotency:
-    return Idempotency(session, request.url.path, idempotency_key)
+    return Idempotency(session, f"{user.id}:{request.url.path}", idempotency_key)
 
 
 IdempotencyDep = Annotated[Idempotency, Depends(get_idempotency)]

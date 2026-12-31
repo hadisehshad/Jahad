@@ -18,7 +18,7 @@ class BookReplace(InputSchema):
 
 
 class BookCreate(BookReplace):
-    pass
+    created_by: Id | None = None
 
 
 class BookUpdate(PatchSchema):

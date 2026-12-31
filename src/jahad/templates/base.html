@@ -3,19 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}جهاد{% endblock %} · جهاد</title>
+  <title>{% block title %}جهاد{% endblock %} · Jahad</title>
   <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
   <header>
-    <a class="brand" href="/">جهاد</a>
+    <a class="brand" href="/">Jahad</a>
     <nav>
+      {% set user = request.state.user if request.state.user is defined else none %}
+      {% if user %}
       <a href="/">داشبورد</a>
-      <a href="/web/users">کاربران</a>
+      {% if user.is_admin %}<a href="/web/users">کاربران</a>{% endif %}
       <a href="/web/books">کتاب‌ها</a>
       <a href="/web/orders">سفارش‌ها</a>
       <a href="/docs">مستندات API</a>
       <a class="button" href="/web/orders/new">سفارش جدید</a>
+      <form method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{ request.state.csrf_token }}"><button class="button">خروج</button></form>
+      {% else %}
+      <a href="/login">ورود</a>
+      <a href="/register">ثبت‌نام</a>
+      {% endif %}
     </nav>
   </header>
   <main>{% block content %}{% endblock %}</main>

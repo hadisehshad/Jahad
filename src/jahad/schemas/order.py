@@ -18,6 +18,7 @@ class OrderReplace(InputSchema):
 
 
 class OrderCreate(OrderReplace):
+    user_id: Id | None = None
     status: OrderStatus = OrderStatus.PENDING
 
 

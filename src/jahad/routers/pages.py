@@ -10,12 +10,13 @@ from jahad.core.csrf import verify_csrf
 from jahad.models.order import OrderStatus
 from jahad.routers.order import OrderId
 from jahad.schemas.order import OrderCreate, OrderReplace
+from jahad.services.auth import current_user
 from jahad.services.book import BookServiceDep
 from jahad.services.order import ServiceDep
 from jahad.services.user import UserServiceDep
 
 router = APIRouter(include_in_schema=False, default_response_class=HTMLResponse,
-                   dependencies=[Depends(verify_csrf)])
+                   dependencies=[Depends(verify_csrf), Depends(current_user)])
 templates = Jinja2Templates(directory=Path(__file__).parents[1] / "templates")
 
 
@@ -65,7 +66,8 @@ def render_form(request: Request, users: Any, books: Any, values: Any, order_id:
     errors = field_errors(error)
     return render(
         request, "orders/form.html", 422 if error else 200,
-        values=values, order_id=order_id, errors=errors, statuses=list(OrderStatus), users=users.list(), books=books.list(),
+        values=values, order_id=order_id, errors=errors, statuses=list(OrderStatus),
+        users=users.list() if request.state.user.is_admin else [], books=books.list(),
     )
 
 
@@ -91,6 +93,8 @@ def new_order(request: Request, users: UserServiceDep, books: BookServiceDep):
 @router.post("/web/orders/new")
 def create_order(request: Request, form: FormData, service: ServiceDep,
                  users: UserServiceDep, books: BookServiceDep):
+    if not request.state.user.is_admin:
+        form = {**form, "user_id": str(request.state.user.id), "status": "pending"}
     try:
         data = OrderCreate.model_validate(form)
     except ValidationError as error:
@@ -113,6 +117,9 @@ def edit_order(request: Request, order_id: OrderId, service: ServiceDep,
 @router.post("/web/orders/{order_id}/edit")
 def save_order(request: Request, order_id: OrderId, form: FormData, service: ServiceDep,
                users: UserServiceDep, books: BookServiceDep):
+    if not request.state.user.is_admin:
+        order = service.get(order_id)
+        form = {**form, "user_id": str(order.user_id), "status": order.status.value}
     try:
         data = OrderReplace.model_validate(form)
     except ValidationError as error:

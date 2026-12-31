@@ -2,13 +2,14 @@ import logging
 from pathlib import Path
 
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
 from jahad.core.config import get_settings
 from jahad.core.csrf import CsrfError, set_csrf_cookie
-from jahad.routers import book, catalog_pages, order, pages, user
+from jahad.routers import auth, auth_pages, book, catalog_pages, order, pages, user
+from jahad.services.auth import ForbiddenError, NotAuthenticatedError
 from jahad.services.base import InvalidReferenceError, NotFoundError
 
 logger = logging.getLogger(__name__)
@@ -16,6 +17,8 @@ logger = logging.getLogger(__name__)
 app = FastAPI(title=get_settings().app_name, version="1.0.0")
 app.middleware("http")(set_csrf_cookie)
 app.mount("/static", StaticFiles(directory=Path(__file__).parent / "static"), name="static")
+app.include_router(auth.router)
+app.include_router(auth_pages.router)
 app.include_router(user.router)
 app.include_router(book.router)
 app.include_router(order.router)
@@ -37,6 +40,20 @@ def error_response(request: Request, status_code: int, message: str):
     if request.url.path.startswith("/web") or request.url.path == "/":
         return pages.render(request, "error.html", status_code, message=WEB_MESSAGES[status_code])
     return JSONResponse({"detail": message}, status_code=status_code)
+
+
+@app.exception_handler(NotAuthenticatedError)
+def handle_not_authenticated(request: Request, _: NotAuthenticatedError):
+    if request.url.path.startswith("/api"):
+        return JSONResponse({"detail": "Not authenticated"}, 401, {"WWW-Authenticate": "Bearer"})
+    return RedirectResponse("/login", status_code=303)
+
+
+@app.exception_handler(ForbiddenError)
+def handle_forbidden(request: Request, _: ForbiddenError):
+    if request.url.path.startswith("/api"):
+        return JSONResponse({"detail": "Not allowed"}, 403)
+    return pages.render(request, "error.html", 403, message="شما به این بخش دسترسی ندارید")
 
 
 @app.exception_handler(CsrfError)
