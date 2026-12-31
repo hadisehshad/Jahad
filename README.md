@@ -44,15 +44,15 @@ tests/
 
 ## راه‌اندازی
 
-کلون‌کردن سورس
+**۱- کلون‌کردن سورس**
 
 ```bash
 git clone https://github.com/hadisehshad/Jahad.git
 cd Jahad
 ```
 
-تنظیمات محیط
-  
+**۲- تنظیمات محیط**
+
 ```bash
 cp .env.example .env
 ```
@@ -62,9 +62,7 @@ cp .env.example .env
 | `APP_NAME` | عنوانی که در مستندات API نمایش داده می‌شود |
 | `DATABASE_URL` | آدرس پایگاه داده برای SQLAlchemy |
 | `POSTGRES_DB`، `POSTGRES_USER`، `POSTGRES_PASSWORD` | مورد استفاده‌ی کانتینر پایگاه داده |
-
-رمز نمونه فقط برای توسعه‌ی محلی است. پیش از استقرار آن را تغییر دهید.
-
+ی
 ## اجرا بدون Docker
 
 پایگاه داده را بسازید، سپس میزبان را در `DATABASE_URL` از `db` به `localhost` تغییر دهید.
